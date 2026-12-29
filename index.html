@@ -1540,8 +1540,8 @@ function benefits(v=l(),includeDiscount=true){let a=[
  {key:"friends",i:"♧",title:"Друзья бесплатно",desc:v.friends?(v.friends===1?"1 друг":v.friends<=4?v.friends+" друга":v.friends+" друзей")+" бесплатно":"Пока недоступно",ok:v.friends>0,req:"M",detail:v.friends?"На выбранном уровне можно провести бесплатно до "+v.friends+" друзей.":"Привилегия доступна с уровня M."},
  {key:"table",i:"▦",title:"Стол без депозита",desc:"Стандартная зона",ok:v.entry,req:"S",detail:"Столы без депозита доступны с уровня S. Наличие стола уточняется при бронировании."},
  {key:"vip",i:"◇",title:"VIP и караоке",desc:"Без депозита",ok:v.vip,req:"L",detail:"VIP-столы и VIP-караоке без депозита доступны с уровня L."},
- {key:"business",i:"▰",title:"Бизнес-такси",desc:"До дома · до 20 км",ok:v.taxi==="Бизнес",req:"XL–XXL",detail:"Такси бизнес-класса до дома в пределах 20 км от клуба предоставляется на XL и XXL. Дополнительные условия уточните у клуба."},
- {key:"premium",i:"◆",title:"Премиум-такси",desc:"До дома · до 20 км",ok:v.taxi==="Премиум",req:"XXXL",detail:"Такси премиум-класса до дома в пределах 20 км от клуба доступно на XXXL. Дополнительные условия уточните у клуба."},
+ {key:"business",i:"▰",title:"Бизнес-такси",desc:"Поездка в клуб",ok:v.taxi==="Бизнес",req:"XL–XXL",detail:"Такси бизнес-класса в клуб доступно на уровнях XL и XXL. Условия поездки уточните у клуба."},
+ {key:"premium",i:"◆",title:"Премиум-такси",desc:"Поездка в клуб",ok:v.taxi==="Премиум",req:"XXXL",detail:"Такси премиум-класса в клуб доступно на уровне XXXL. Условия поездки уточните у клуба."},
  {key:"manager",i:"◎",title:"Комфорт-менеджер",desc:"Личный менеджер",ok:v.manager,req:"M",detail:"Личный комфорт-менеджер доступен с уровня M."},
  {key:"cash",i:"◈",title:"Кэшбэк "+v.pct+"%",desc:"Шоу и ресторан",ok:v.pct>0,req:"S",detail:"Начисление кэшбэка через 24 часа после последнего визита. Процент зависит от уровня среднего чека."}
  ];if(includeDiscount)a.push({key:"discount",i:"%",title:"Скидка "+c().pct+"%",desc:"Бар · ресторан · паровые коктейли",ok:c().pct>0,req:"PREMIUM",detail:"Скидка на бар, ресторан и паровые коктейли определяется типом клубной карты."});return a;}
@@ -1594,26 +1594,20 @@ function clubDetail(i){
  const v=clubs[i];if(!v)return;
  openSheet(v.name,`<div class="panel club-detail-box"><div class="club-location ${v.tone}">${clubPin()}</div><div class="caption">Адрес клуба</div><div class="club-address-value">${v.address}</div><p class="club-demo-note">Вымышленный адрес для прототипа</p></div>${taxiButton("taxi-open",'data-index="'+i+'"')}`)
 }
-function taxiSheet(index=null,direction="to"){
+function taxiSheet(index=null){
  state.taxiClub=Number.isInteger(index)&&clubs[index]?index:null;
- state.taxiDirection=direction==="from"?"from":"to";
  drawTaxiSheet();
 }
 function taxiPrivilegeSummary(){
  const level=l(),kind=level.taxi;
- if(kind==="Бизнес"||kind==="Премиум")return `<div class="taxi-privilege"><div class="taxi-privilege-heading"><strong>Такси по вашему уровню ${level.name}</strong><span>Демо</span></div><p>В примере программы указан ${kind.toLowerCase()}-класс для поездки домой до 20 км. Дополнительные условия требуют уточнения у клуба.</p><small>Поездку в клуб также можно выбрать ниже. Условия и применение привилегии уточните у сотрудника.</small></div>`;
- return `<div class="taxi-privilege"><div class="taxi-privilege-heading"><strong>Такси по вашему уровню ${level.name}</strong><span>Демо</span></div><p>Для вашего уровня в примере программы привилегия такси не указана.</p><small>Вы можете выбрать поездку в клуб или из клуба. Условия поездки уточните у клуба.</small></div>`;
+ if(kind==="Бизнес"||kind==="Премиум")return `<div class="taxi-privilege"><div class="taxi-privilege-heading"><strong>Такси по вашему уровню ${level.name}</strong><span>Демо</span></div><p>В примере программы указан ${kind.toLowerCase()}-класс для поездки в клуб. Условия поездки и расстояние уточните у клуба.</p><small>Применение привилегии уточните у сотрудника.</small></div>`;
+ return `<div class="taxi-privilege"><div class="taxi-privilege-heading"><strong>Такси по вашему уровню ${level.name}</strong><span>Демо</span></div><p>Для вашего уровня в примере программы привилегия такси не указана.</p><small>Вы можете выбрать клуб для поездки. Условия поездки уточните у клуба.</small></div>`;
 }
 function drawTaxiSheet(){
- const from=state.taxiDirection==="from";
  openSheet("Вызвать такси",`<div class="taxi-sheet-body">
- <p class="taxi-route-intro">Вы можете выбрать поездку в клуб или из клуба.</p>
+ <p class="taxi-route-intro">Укажите клуб, в который хотите заказать такси.</p>
  ${taxiPrivilegeSummary()}
- <div class="taxi-select-label">Выберите направление</div><div class="taxi-direction" role="group" aria-label="Направление поездки">
- ${button("В клуб","taxi-direction",from?"":"selected",'data-direction="to" aria-pressed="'+(!from)+'"')}
- ${button("Из клуба","taxi-direction",from?"selected":"",'data-direction="from" aria-pressed="'+from+'"')}
- </div>
- <div class="taxi-select-label">${from?"Из какого клуба?":"В какой клуб?"}</div>
+ <div class="taxi-select-label">В какой клуб?</div>
  <div class="taxi-options" role="group" aria-label="Выберите клуб">${clubs.map((v,i)=>`<button class="taxi-choice ${state.taxiClub===i?"selected":""}" data-action="taxi-pick" data-index="${i}" aria-pressed="${state.taxiClub===i}">${clubPin()}<span class="club-info"><strong>${v.name}</strong><small>${v.address}</small></span><span class="taxi-radio" aria-hidden="true"></span></button>`).join("")}</div>
  ${button("Продолжить","taxi-continue","btn taxi-continue",state.taxiClub===null?"disabled":"")}
  <div class="club-demo-note">Это демонстрация: адреса вымышленные, автомобиль не вызывается.</div>
@@ -1621,9 +1615,9 @@ function drawTaxiSheet(){
 }
 function taxiResult(){
  const v=clubs[state.taxiClub];if(!v)return;
- openSheet("Маршрут выбран",`<div class="panel taxi-result"><div class="taxi-result-icon">${taxiIcon()}</div><div class="caption">${state.taxiDirection==="from"?"Поездка из клуба":"Поездка в клуб"}</div><h3>${v.name}</h3><div class="club-address-value">${v.address}</div><p>Это пример маршрута. Такси не заказано, привилегия не подтверждена. Способ оформления поездки и условия необходимо уточнить у клуба.</p></div>${button("Условия для моего уровня","taxi-conditions","btn secondary")}${button("Готово","close","btn")}`)
+ openSheet("Маршрут выбран",`<div class="panel taxi-result"><div class="taxi-result-icon">${taxiIcon()}</div><div class="caption">Поездка в клуб</div><h3>${v.name}</h3><div class="club-address-value">${v.address}</div><p>Это пример маршрута. Такси не заказано, привилегия не подтверждена. Способ оформления поездки и условия необходимо уточнить у клуба.</p></div>${button("Условия для моего уровня","taxi-conditions","btn secondary")}${button("Готово","close","btn")}`)
 }
-function taxiConditions(){openSheet("Такси и привилегия",`${taxiPrivilegeSummary()}<p>Можно выбрать поездку в клуб или из клуба. Наличие привилегии и условия её использования необходимо уточнить у клуба.</p><p class="note">Демонстрационные данные. Реальный заказ и проверка права на поездку не выполняются.</p><div class="stack">${button("Вернуться к маршруту","taxi-back","btn secondary")}${button("Закрыть","close","btn secondary")}</div>`)}
+function taxiConditions(){openSheet("Такси и привилегия",`${taxiPrivilegeSummary()}<p>Такси можно заказать в клуб. Наличие привилегии и условия её использования необходимо уточнить у клуба.</p><p class="note">Демонстрационные данные. Реальный заказ и проверка права на поездку не выполняются.</p><div class="stack">${button("Вернуться к маршруту","taxi-back","btn secondary")}${button("Закрыть","close","btn secondary")}</div>`)}
 
 // Home status feed: compact, horizontally scrollable and guest-specific demo content.
 const statusFeedState=guests.map(()=>({read:new Set(),promoSaved:false,interested:false,scroll:0}));
@@ -2049,7 +2043,6 @@ document.addEventListener("click",e=>{let b=e.target.closest("button");if(!b)ret
  case "redeem":redeem(b.dataset.id);break;
  case "club-detail":clubDetail(i);break;
  case "taxi-open":taxiSheet(Number.isInteger(i)?i:null);break;
- case "taxi-direction":state.taxiDirection=b.dataset.direction==="from"?"from":"to";drawTaxiSheet();break;
  case "taxi-pick":if(clubs[i]){state.taxiClub=i;drawTaxiSheet();}break;
  case "taxi-continue":taxiResult();break;
  case "taxi-conditions":taxiConditions();break;
