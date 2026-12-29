@@ -1329,6 +1329,41 @@ body[data-page="quests"] .phone .game-hero:after{background:linear-gradient(0deg
 .level-current-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #d5af6a70;background:linear-gradient(110deg,#3b244bef,#251730ec);border-radius:13px;padding:10px 12px}.level-current-bar>div{display:grid;gap:3px;min-width:0}.level-current-bar>div span{color:#d8c6df;font-size:11px}.level-current-bar strong{font-size:23px;line-height:1;color:#f5ca7a}.level-current-view{font-size:11px;color:#dfcba9;text-align:right}.level-return{max-width:170px;color:#241629;background:#f4c278;border:0;border-radius:9px;padding:8px 11px;min-height:40px;font-size:11px;font-weight:700;line-height:1.2}.level-state-label{display:inline-flex;align-items:center;border-radius:999px;padding:6px 9px;font-size:11px;font-weight:700;line-height:1.2;text-align:center}.level-state-label.current{background:#d7b56826;color:#f8d99a;border:1px solid #e8c78075}.level-state-label.other{background:#b797d21c;color:#e7d3f0;border:1px solid #c2a5cf70}.level-clarity-note,.level-benefits-note{font-size:12px;line-height:1.4;color:#dbcce4;margin:10px 0 0}.level-selected-panel.level-is-other{border-color:#b291c58c}.level-selected-panel.level-is-current{border-color:#d5ae6a91}@media(max-width:355px){.level-return{max-width:145px;font-size:10px}.level-current-view{max-width:140px}}
 
 .taxi-privilege,.card-present-guide{border:1px solid #d5ac7070;border-radius:13px;padding:13px;background:linear-gradient(115deg,#3b2649,#261930);color:#f5eafa;margin:10px 0}.taxi-privilege-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.taxi-privilege-heading strong,.card-present-guide strong{font-size:14px;color:#f5d399}.taxi-privilege-heading span{font-size:10px;color:#f5d399;padding:3px 6px;border:1px solid #d7b77765;border-radius:8px}.taxi-privilege p,.card-present-guide p{font-size:12px;line-height:1.45;margin:8px 0;color:#f2e7f7}.taxi-privilege small,.card-present-guide span{font-size:11px;line-height:1.4;color:#cbb9d4;display:block}.taxi-result+.btn{margin-top:12px}
+
+/* Simplified home: keep urgent facts visible, with details one tap away. */
+.home-screen .status-tile{background:#291b39d9;border-color:#9673a35c;box-shadow:none}
+.home-screen .status-tile.status-promo,.home-screen .status-tile.status-news,.home-screen .status-tile.status-invite,.home-screen .status-tile.status-quest{background:#291b39d9;border-color:#9673a35c}
+.home-screen .expiry-editorial-percent{display:none}
+.home-screen .expiry-editorial-foot .expiry-more{min-height:32px}
+.home-screen .home-more-perks{display:block;color:#f4c679;font-size:12px;font-weight:700;min-height:40px;padding:8px 0 2px;text-align:left}
+.clubs-disclosure summary{list-style:none;cursor:pointer;min-height:44px;margin:0}
+.clubs-disclosure summary::-webkit-details-marker{display:none}
+.clubs-summary-tail{display:flex;align-items:center;gap:12px}.clubs-chevron{color:var(--accent);font-size:21px;transition:transform .15s}
+.clubs-disclosure[open] .clubs-chevron{transform:rotate(180deg)}
+.clubs-disclosure[open] .club-list{margin-top:9px}
+@media(max-width:480px){
+ .body-scroll:has(.home-screen){padding-top:6px}
+ .home-screen{gap:6px}
+ .home-screen .status-tile{height:42px}
+ .home-screen .standalone-card .membership{min-height:112px;padding-top:7px;padding-bottom:7px}
+ .home-screen .standalone-card .membership .card-brand{font-size:22px}
+ .home-screen .standalone-card .membership .card-name{font-size:25px;padding:3px 0 0}
+ .home-screen .standalone-card .membership .card-pct{font-size:31px}
+ .home-screen .home-cash-panel{padding:7px}
+ .home-screen .member-cash{padding-bottom:3px}
+ .home-screen .member-cash-balance{font-size:30px}
+ .home-screen .member-cash-rate{padding:3px 7px;min-width:80px}
+ .home-screen .member-cash-rate strong{font-size:21px}
+ .phone .home-screen .expiry-warning.expiry-editorial{padding:6px 9px}
+ .home-screen .expiry-live .expiry-editorial-body{margin:2px 0;gap:8px}
+ .home-screen .expiry-day-dial{width:62px}
+ .home-screen .expiry-day-face strong{font-size:28px}
+ .home-screen .expiry-day-face small{font-size:10px}
+ .home-screen .expiry-editorial-amount{font-size:25px}
+ .home-screen .expiry-editorial-foot{min-height:26px}
+ .phone .home-screen .expiry-warning.expiry-editorial .spend-cta{min-height:42px;margin-top:3px}
+}
+
 </style></head><body data-mode="author" data-page="home"><header class="preview-tools"><div class="preview-title">B&V · Мобильный прототип</div><div class="controls profile-only-controls"><button class="demo profile-only-button" data-action="demo" aria-label="Выбрать демо-гостя">Выбрать профиль</button></div></header><div class="phone" id="phone"><div class="club-backdrop" aria-hidden="true"><div class="club-scene scene-home"></div><div class="club-scene scene-cards"></div><div class="club-scene scene-levels"></div><div class="club-scene scene-cash"></div><div class="club-scene scene-privileges"></div><div class="club-scene scene-spend"></div><div class="club-scene scene-rules"></div><div class="club-scene scene-quests"></div><div class="club-scene scene-profile"></div></div><header class="app-header" id="header"></header><main class="body-scroll" id="content"></main><nav class="bottom-nav" id="nav" aria-label="Навигация"></nav><div class="sheet-back" id="sheetBack"><section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></section></div></div><div class="app-shell-note">Мобильная версия · 430 px / полноэкранный режим на телефоне · демонстрационные данные</div><script>const cards=[
  {ru:"Привилегия",en:"PRIVILEGE",pct:0,bg:"linear-gradient(125deg,#4c4a49,#7c7976,#343332)",ink:"#fff"},
  {ru:"Премиум",en:"PREMIUM",pct:4,bg:"linear-gradient(125deg,#665648,#9c856e,#514639)",ink:"#fff"},
@@ -1484,8 +1519,8 @@ function homeLevel(){
  let v=l(),a=benefits(v,false).filter(x=>x.ok&&x.key!=="cash");
  let friends=v.friends===1?"1 друг бесплатно":v.friends<=4?v.friends+" друга бесплатно":v.friends+" друзей бесплатно";
  const shortLabels={entry:"Бесплатный вход",friends,table:"Столы без депозита",vip:"VIP и караоке без депозита",business:"Бизнес-такси",premium:"Премиум-такси",manager:"Комфорт-менеджер"};
- const list=a.map(b=>`<button class="home-perk" data-action="benefit" data-key="${b.key}" data-level="${g().level}">${icon(b.i)}<span>${shortLabels[b.key]||b.title}</span></button>`).join("");
- return `<section class="panel home-service"><div class="home-level-header"><div class="home-level-value">${v.name}</div><div class="home-level-text"><h2>Уровень среднего чека</h2><span>${g().level+1} из 8 · ваш текущий уровень</span></div><button class="home-info home-level-info" data-action="explain-level" aria-label="Что означает уровень среднего чека">i</button>${goButton("Все","levels","home-level-link",'aria-label="Все уровни среднего чека"')} </div><div class="level-priv-label">Ваши привилегии</div>${a.length?`<div class="home-perks-grid">${list}</div>`:'<div class="note">На текущем уровне дополнительные привилегии пока не открыты.</div>'}</section>`
+ const list=a.slice(0,2).map(b=>`<button class="home-perk" data-action="benefit" data-key="${b.key}" data-level="${g().level}">${icon(b.i)}<span>${shortLabels[b.key]||b.title}</span></button>`).join("");
+ return `<section class="panel home-service"><div class="home-level-header"><div class="home-level-value">${v.name}</div><div class="home-level-text"><h2>Уровень среднего чека</h2><span>${g().level+1} из 8 · ваш текущий уровень</span></div><button class="home-info home-level-info" data-action="explain-level" aria-label="Что означает уровень среднего чека">i</button>${goButton("Все","levels","home-level-link",'aria-label="Все уровни среднего чека"')} </div><div class="level-priv-label">Ваши привилегии</div>${a.length?`<div class="home-perks-grid">${list}</div>${a.length>2?goButton("Ещё привилегии →","levels","home-more-perks"):""}`:'<div class="note">На текущем уровне дополнительные привилегии пока не открыты.</div>'}</section>`
 }
 function homeMemberCard(){
  return `<section class="home-card standalone-card" aria-label="Ваша клубная карта">
@@ -1496,7 +1531,7 @@ function homeMemberCard(){
 function cashBalanceSummary(clickable=true){
  const el=clickable?"button":"div";
  return `<${el} class="member-cash" ${clickable?'data-action="go" data-page="cash" aria-label="Открыть баланс кэшбэка"':""}>
- <div class="row member-balance-row"><div class="col"><div class="member-cash-label">Доступный кэшбэк</div><div class="member-cash-balance">${balance(g().cash)}</div></div><div class="member-cash-rate" aria-label="Начисление кэшбэка по уровню ${l().name}"><strong>${l().pct}%</strong><small>по уровню ${l().name}</small></div></div>
+ <div class="row member-balance-row"><div class="col"><div class="member-cash-label">Доступный кэшбэк</div><div class="member-cash-balance">${balance(g().cash)}</div></div><div class="member-cash-rate" aria-label="Кэшбэк по уровню среднего чека ${l().name}"><strong>${l().pct}%</strong><small>ср. чек ${l().name}</small></div></div>
  </${el}>`;
 }
 function homeCashPanel(){
@@ -1509,10 +1544,10 @@ function taxiButton(act="taxi-open",attrs=""){
 }
 function homeClubs(){
  return `<section class="panel home-clubs" aria-label="Адреса клубов">
- <div class="row club-heading"><h2 class="section-title">Адреса клубов</h2><span class="caption">5 клубов</span></div>
+ <details class="clubs-disclosure"><summary class="row club-heading"><span class="section-title">Адреса клубов</span><span class="clubs-summary-tail"><span class="caption">5 клубов</span><span class="clubs-chevron" aria-hidden="true">⌄</span></span></summary>
  <div class="club-list">${clubs.map((v,i)=>`<button class="club-row" data-action="club-detail" data-index="${i}" aria-label="${v.name}, ${v.address}"><span class="club-location ${v.tone}">${clubPin()}</span><span class="club-info"><strong>${v.name}</strong><small>${v.address}</small></span><span class="club-chevron" aria-hidden="true">›</span></button>`).join("")}</div>
  ${taxiButton()}
- <p class="club-demo-note">Виртуальные адреса · демонстрационный режим</p>
+ <p class="club-demo-note">Виртуальные адреса · демонстрационный режим</p></details>
  </section>`
 }
 function clubDetail(i){
@@ -1556,7 +1591,6 @@ function statusItems(){
  const f=feedState();
  return [
   {id:"news",type:"Новости",title:"Velvet Nights",mark:"✦",tone:"news",fresh:true},
-  {id:"status",type:"Ваш статус",title:c().en+" · "+l().name,mark:"◇",tone:"member",fresh:false},
   {id:"promo",type:"Промокод",title:f.promoSaved?"Сохранён":"VELVET",mark:"%",tone:"promo",fresh:true},
   {id:"invite",type:"Приглашение",title:f.interested?"Интерес отмечен":"Закрытый показ",mark:"✧",tone:"invite",fresh:true},
   {id:"quest",type:"Квест",title:"Тайна понедельника",mark:"☾",tone:"quest",fresh:true}
