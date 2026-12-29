@@ -1383,6 +1383,19 @@ body[data-page="quests"] .phone .game-hero:after{background:linear-gradient(0deg
  .phone .home-screen .expiry-warning.expiry-editorial .spend-cta{min-height:40px}
 }
 
+
+/* Compact home balance: full cashback details remain in their own section. */
+.phone .home-cash-compact{position:relative;display:grid;gap:3px;width:100%;min-height:84px;padding:12px 48px 12px 14px;text-align:left;border:1px solid #9773a364;border-radius:15px;background:linear-gradient(115deg,#352044ee,#20142edc);color:#fff3ff;box-shadow:0 6px 20px #0003}
+.compact-cash-title{font-size:12px;font-weight:650;color:#ddcce8;line-height:1.2}
+.compact-cash-balance{font-size:32px;font-weight:750;line-height:1.12;color:#f6c471;letter-spacing:-.7px}
+.compact-cash-balance .unit-label{font-size:15px;letter-spacing:0}
+.compact-cash-expiry{display:block;color:#f3c4d2;font-size:12px;line-height:1.35;margin-top:3px}
+.compact-cash-expiry strong{color:#ffd2df;white-space:nowrap;font-size:13px}
+.compact-cash-expiry small{display:block;color:#d9c5df;font-size:10px;margin-top:2px}
+.compact-cash-chevron{position:absolute;right:13px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid #d5b08066;color:#edc684;font-size:26px;line-height:1}
+.home-cash-compact:focus-visible{outline:2px solid #ffd47c;outline-offset:2px}
+@media(max-width:355px){.phone .home-cash-compact{padding:10px 43px 10px 12px}.compact-cash-balance{font-size:28px}.compact-cash-expiry{font-size:11px}}
+
 </style></head><body data-mode="author" data-page="home"><header class="preview-tools"><div class="preview-title">B&V · Мобильный прототип</div><div class="controls profile-only-controls"><button class="demo profile-only-button" data-action="demo" aria-label="Выбрать демо-гостя">Выбрать профиль</button></div></header><div class="phone" id="phone"><div class="club-backdrop" aria-hidden="true"><div class="club-scene scene-home"></div><div class="club-scene scene-cards"></div><div class="club-scene scene-levels"></div><div class="club-scene scene-cash"></div><div class="club-scene scene-privileges"></div><div class="club-scene scene-spend"></div><div class="club-scene scene-rules"></div><div class="club-scene scene-quests"></div><div class="club-scene scene-profile"></div></div><header class="app-header" id="header"></header><main class="body-scroll" id="content"></main><nav class="bottom-nav" id="nav" aria-label="Навигация"></nav><div class="sheet-back" id="sheetBack"><section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></section></div></div><div class="app-shell-note">Мобильная версия · 430 px / полноэкранный режим на телефоне · демонстрационные данные</div><script>const cards=[
  {ru:"Привилегия",en:"PRIVILEGE",pct:0,bg:"linear-gradient(125deg,#4c4a49,#7c7976,#343332)",ink:"#fff"},
  {ru:"Премиум",en:"PREMIUM",pct:4,bg:"linear-gradient(125deg,#665648,#9c856e,#514639)",ink:"#fff"},
@@ -1484,6 +1497,7 @@ function expiryDayDial(){
  return `<div class="expiry-day-dial" role="timer" aria-label="До сгорания: ${d.value.replace("<","меньше ")} ${d.label}" aria-live="off" style="--day-progress:${d.percent}%"><div class="expiry-day-face"><strong data-expiry-day>${d.value.replace("<","&lt;")}</strong><small data-expiry-day-label>${d.label}</small></div></div>`;
 }
 function refreshExpiryClock(){
+ document.querySelectorAll("[data-compact-expiry]").forEach(el=>{const value=compactExpiryText();if(el.textContent!==value)el.textContent=value});
  document.querySelectorAll(".expiry-day-dial").forEach(el=>{
   const d=expiryDayInfo(),val=el.querySelector("[data-expiry-day]"),label=el.querySelector("[data-expiry-day-label]");
   if(val.textContent!==d.value)val.textContent=d.value;
@@ -1553,8 +1567,14 @@ function cashBalanceSummary(clickable=true){
  <div class="row member-balance-row"><div class="col"><div class="member-cash-label">Доступный кэшбэк</div><div class="member-cash-balance">${balance(g().cash)}</div></div><div class="member-cash-rate" aria-label="Кэшбэк по уровню среднего чека ${l().name}"><strong>${l().pct}%</strong><small>ср. чек ${l().name}</small></div></div>
  </${el}>`;
 }
+function compactExpiryText(){
+ const d=expiryDayInfo();
+ if(d.value==="<1")return "Менее дня до сгорания";
+ return `Через ${Number(d.value)} ${d.label} сгорит`;
+}
 function homeCashPanel(){
- return `<section class="home-cash-panel" aria-label="${showsExpiry()?"Доступный кэшбэк и ближайшее сгорание":"Доступный кэшбэк"}">${cashBalanceSummary()}${expiryContent()}</section>`;
+ const expiry=showsExpiry()?`<span class="compact-cash-expiry"><span data-compact-expiry>${compactExpiryText()}</span> <strong>${balance(expiryLoss())}</strong><small>Если не будет нового визита</small></span>`:"";
+ return `<button class="home-cash-compact" data-action="go" data-page="cash"><span class="compact-cash-title">Доступный кэшбэк</span><span class="compact-cash-balance">${balance(g().cash)}</span>${expiry}<span class="compact-cash-chevron" aria-hidden="true">›</span></button>`;
 }
 function clubPin(){return '<span class="club-pin-wrap" aria-hidden="true"><span class="club-pin"></span></span>'}
 function taxiIcon(){return '<span class="taxi-car" aria-hidden="true"><i></i></span>'}
