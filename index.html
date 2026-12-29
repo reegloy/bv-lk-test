@@ -1396,6 +1396,7 @@ body[data-page="quests"] .phone .game-hero:after{background:linear-gradient(0deg
 .home-cash-compact:focus-visible{outline:2px solid #ffd47c;outline-offset:2px}
 @media(max-width:355px){.phone .home-cash-compact{padding:10px 43px 10px 12px}.compact-cash-balance{font-size:28px}.compact-cash-expiry{font-size:11px}}
 
+.taxi-route-intro{margin:12px 0;color:var(--text);font-size:13px;line-height:1.4}
 </style></head><body data-mode="author" data-page="home"><header class="preview-tools"><div class="preview-title">B&V · Мобильный прототип</div><div class="controls profile-only-controls"><button class="demo profile-only-button" data-action="demo" aria-label="Выбрать демо-гостя">Выбрать профиль</button></div></header><div class="phone" id="phone"><div class="club-backdrop" aria-hidden="true"><div class="club-scene scene-home"></div><div class="club-scene scene-cards"></div><div class="club-scene scene-levels"></div><div class="club-scene scene-cash"></div><div class="club-scene scene-privileges"></div><div class="club-scene scene-spend"></div><div class="club-scene scene-rules"></div><div class="club-scene scene-quests"></div><div class="club-scene scene-profile"></div></div><header class="app-header" id="header"></header><main class="body-scroll" id="content"></main><nav class="bottom-nav" id="nav" aria-label="Навигация"></nav><div class="sheet-back" id="sheetBack"><section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></section></div></div><div class="app-shell-note">Мобильная версия · 430 px / полноэкранный режим на телефоне · демонстрационные данные</div><script>const cards=[
  {ru:"Привилегия",en:"PRIVILEGE",pct:0,bg:"linear-gradient(125deg,#4c4a49,#7c7976,#343332)",ink:"#fff"},
  {ru:"Премиум",en:"PREMIUM",pct:4,bg:"linear-gradient(125deg,#665648,#9c856e,#514639)",ink:"#fff"},
@@ -1600,12 +1601,13 @@ function taxiSheet(index=null,direction="to"){
 }
 function taxiPrivilegeSummary(){
  const level=l(),kind=level.taxi;
- if(kind==="Бизнес"||kind==="Премиум")return `<div class="taxi-privilege"><div class="taxi-privilege-heading"><strong>Такси по вашему уровню ${level.name}</strong><span>Демо</span></div><p>В примере программы указан ${kind.toLowerCase()}-класс для поездки домой до 20 км. Дополнительные условия требуют уточнения у клуба.</p><small>Выбор маршрута не подтверждает применение привилегии. Условия и возможность поездки уточните у сотрудника.</small></div>`;
- return `<div class="taxi-privilege"><div class="taxi-privilege-heading"><strong>Такси по вашему уровню ${level.name}</strong><span>Демо</span></div><p>Для вашего уровня в примере программы привилегия такси не указана.</p><small>Вы можете выбрать маршрут в демо. Условия поездки уточните у клуба.</small></div>`;
+ if(kind==="Бизнес"||kind==="Премиум")return `<div class="taxi-privilege"><div class="taxi-privilege-heading"><strong>Такси по вашему уровню ${level.name}</strong><span>Демо</span></div><p>В примере программы указан ${kind.toLowerCase()}-класс для поездки домой до 20 км. Дополнительные условия требуют уточнения у клуба.</p><small>Поездку в клуб также можно выбрать ниже. Условия и применение привилегии уточните у сотрудника.</small></div>`;
+ return `<div class="taxi-privilege"><div class="taxi-privilege-heading"><strong>Такси по вашему уровню ${level.name}</strong><span>Демо</span></div><p>Для вашего уровня в примере программы привилегия такси не указана.</p><small>Вы можете выбрать поездку в клуб или из клуба. Условия поездки уточните у клуба.</small></div>`;
 }
 function drawTaxiSheet(){
  const from=state.taxiDirection==="from";
  openSheet("Вызвать такси",`<div class="taxi-sheet-body">
+ <p class="taxi-route-intro">Вы можете выбрать поездку в клуб или из клуба.</p>
  ${taxiPrivilegeSummary()}
  <div class="taxi-select-label">Выберите направление</div><div class="taxi-direction" role="group" aria-label="Направление поездки">
  ${button("В клуб","taxi-direction",from?"":"selected",'data-direction="to" aria-pressed="'+(!from)+'"')}
@@ -1619,9 +1621,9 @@ function drawTaxiSheet(){
 }
 function taxiResult(){
  const v=clubs[state.taxiClub];if(!v)return;
- openSheet("Маршрут выбран",`<div class="panel taxi-result"><div class="taxi-result-icon">${taxiIcon()}</div><div class="caption">${state.taxiDirection==="from"?"Поездка из клуба":"Поездка в клуб"}</div><h3>${v.name}</h3><div class="club-address-value">${v.address}</div><p>Это пример маршрута. Такси не заказано, привилегия не подтверждена. В рабочей версии здесь может открываться сервис такси.</p></div>${button("Условия для моего уровня","taxi-conditions","btn secondary")}${button("Готово","close","btn")}`)
+ openSheet("Маршрут выбран",`<div class="panel taxi-result"><div class="taxi-result-icon">${taxiIcon()}</div><div class="caption">${state.taxiDirection==="from"?"Поездка из клуба":"Поездка в клуб"}</div><h3>${v.name}</h3><div class="club-address-value">${v.address}</div><p>Это пример маршрута. Такси не заказано, привилегия не подтверждена. Способ оформления поездки и условия необходимо уточнить у клуба.</p></div>${button("Условия для моего уровня","taxi-conditions","btn secondary")}${button("Готово","close","btn")}`)
 }
-function taxiConditions(){openSheet("Такси и привилегия",`${taxiPrivilegeSummary()}<p>Кнопка «Вызвать такси» позволяет выбрать маршрут. Наличие привилегии и условия её использования необходимо подтвердить у клуба.</p><p class="note">Демонстрационные данные. Реальный заказ и проверка права на поездку не выполняются.</p><div class="stack">${button("Вернуться к маршруту","taxi-back","btn secondary")}${button("Закрыть","close","btn secondary")}</div>`)}
+function taxiConditions(){openSheet("Такси и привилегия",`${taxiPrivilegeSummary()}<p>Можно выбрать поездку в клуб или из клуба. Наличие привилегии и условия её использования необходимо уточнить у клуба.</p><p class="note">Демонстрационные данные. Реальный заказ и проверка права на поездку не выполняются.</p><div class="stack">${button("Вернуться к маршруту","taxi-back","btn secondary")}${button("Закрыть","close","btn secondary")}</div>`)}
 
 // Home status feed: compact, horizontally scrollable and guest-specific demo content.
 const statusFeedState=guests.map(()=>({read:new Set(),promoSaved:false,interested:false,scroll:0}));
