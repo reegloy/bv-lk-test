@@ -1564,7 +1564,7 @@ function homeMemberCard(){
 function cashBalanceSummary(clickable=true){
  const el=clickable?"button":"div";
  return `<${el} class="member-cash" ${clickable?'data-action="go" data-page="cash" aria-label="Открыть баланс кэшбэка"':""}>
- <div class="row member-balance-row"><div class="col"><div class="member-cash-label">Доступный кэшбэк</div><div class="member-cash-balance">${balance(g().cash)}</div></div><div class="member-cash-rate" aria-label="Начисление кэшбэка ${l().pct} процентов"><strong>${l().pct}%</strong><small>начисление</small></div></div>
+ <div class="row member-balance-row"><div class="col"><div class="member-cash-label">Доступный кэшбэк</div><div class="member-cash-balance">${balance(g().cash)}</div></div></div>
  </${el}>`;
 }
 function compactExpiryText(){
